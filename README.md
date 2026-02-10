@@ -51,13 +51,13 @@ CREATE TABLE retail_sales_table
 SELECT COUNT(*) FROM retail_sales_table;
 SELECT COUNT(DISTINCT customer_id) FROM retail_sales_table;
 SELECT DISTINCT category FROM retail_sales_table;
-
+```sql
 SELECT * FROM retail_sales_table
 WHERE 
     sale_date IS NULL OR sale_time IS NULL OR customer_id IS NULL OR 
     gender IS NULL OR age IS NULL OR category IS NULL OR 
     quantity IS NULL OR price_per_unit IS NULL OR cogs IS NULL;
-
+```sql
 DELETE FROM retail_sales_table
 WHERE 
     sale_date IS NULL OR sale_time IS NULL OR customer_id IS NULL OR 
@@ -71,11 +71,13 @@ MAIN DATA ANALYSIS FOR BUSINESS KEY PROBLEMS AND ANSWERS
 The following SQL queries were developed to answer specific business questions:
 
 1. **Retrieve all columns for sales made on '2022-11-05**
+```sql
 SELECT *
 FROM retail_sales_table
 where sale_date = '2022-11-05'
 
 2. **Retrieve all transactions where the category is 'Clothing' and the quantity sold is more than 4 in the month of Nov-2022**
+```sql
 SELECT 
   *
 FROM retail_sales_table
@@ -86,6 +88,7 @@ WHERE
     AND
     quantiy >= 4
 3. **Calculate the total sales (total_sale) for each category.**:
+```sql
 SELECT category,
 	SUM(total_sale) as Net_Sales,
 	COUNT(*) as total_orders
@@ -93,16 +96,19 @@ from retail_sales_table
 GROUP BY category
 
 4. **Find the average age of customers who purchased items from the 'Beauty' category.**:
+```sql
 SELECT 
 	round(AVG (age),2) as Average_Age
 FROM retail_sales_table
 where category ='Beauty'
 
 5. **Find all transactions where the total_sale is greater than 1000.**:
+```sql
 SELECT * FROM retail_sales_table
 WHERE total_sale > 1000
 
 6. **Find the total number of transactions (transaction_id) made by each gender in each category.**:
+```sql
 SELECT
 	gender,
 	category,
@@ -112,6 +118,7 @@ GROUP BY gender,category
 ORDER BY 1
 
 7. **Calculate the average sale for each month. Find out best selling monthin each year**:
+```sql
 SELECT 	
        year,
        month,
@@ -129,6 +136,7 @@ GROUP BY 1, 2
 WHERE rank = 1
 
 8. **Find the top 5 customers based on the highest total sales **:
+```sql
 SELECT 
 	sum(total_sale) as Highest_Sale,
 	customer_id
@@ -138,6 +146,7 @@ ORDER BY 1 DESC
 LIMIT 5
 
 9. **Find the number of unique customers who purchased items from each category.**:
+```sql
 SELECT 
 	category,
 	COUNT(distinct customer_id)as Unique_customer_id
@@ -145,6 +154,7 @@ from retail_sales_table
 GROUP BY category
 
 10. **Create each shift and number of orders (Example Morning <12, Afternoon Between 12 & 17, Evening >17)**
+```sql
 WITH hourly_sale
 AS
 (
